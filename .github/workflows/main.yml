@@ -11,21 +11,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Extract project
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip
+          unzip -o exosware-github.zip -d extracted
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           java-version: '21'
           distribution: temurin
 
-      - name: Find and Build
+      - name: Build
         run: |
-          FILE=$(find . -type f -name gradlew | head -n 1)
-          if [ -z "$FILE" ]; then
-            echo "gradlew not found"
-            exit 1
-          fi
-          DIR=$(dirname "$FILE")
-          cd "$DIR"
+          cd extracted/proj
           chmod +x gradlew
           ./gradlew build
 
@@ -33,5 +33,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Exosware-JAR
-          path: '**/build/libs/*.jar'
+          path: extracted/proj/build/libs/*.jar
           if-no-files-found: error
