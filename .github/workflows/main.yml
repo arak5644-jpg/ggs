@@ -1,3 +1,4 @@
+
 name: Build Exosware
 
 on:
@@ -6,10 +7,14 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./proj
+
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Java 21
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           java-version: '21'
@@ -22,4 +27,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Exosware-JAR
-          path: build/libs/*.jar
+          path: proj/build/libs/*.jar
